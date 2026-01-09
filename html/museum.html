@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>博物館詳細</title>
+
+    <!-- GoogleFonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Dela+Gothic+One&family=DotGothic16&family=Kaisei+Decol&family=Kaisei+Opti&family=Lora:ital,wght@0,400..700;1,400..700&family=Moirai+One&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700;900&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/the-new-css-reset/css/reset.min.css"
+    />
+    <link rel="stylesheet" href="../css/museum.css" />
+    <link rel="stylesheet" href="../css/only_hamburger.css" />
+    <script src="../js/hamburger.js" defer></script>
+    <script type="module">
+      import { auth, db } from "../js/auth.js";
+      import { initHamburger } from "../js/hamburger_dom.js";
+      import {
+        collection,
+        doc,
+        getDoc,
+        getDocs,
+        query,
+        where,
+      } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+      const params = new URLSearchParams(window.location.search);
+      const museumId = params.get("museumId");
+      const from = params.get("from");
+
+      function addToMuseumHistory(museumId) {
+        if (!museumId) return;
+        try {
+          const history =
+            JSON.parse(localStorage.getItem("viewedMuseums")) || [];
+          const filtered = history.filter((item) => item.id !== museumId);
+          filtered.push({ id: museumId, viewedAt: Date.now() });
+          localStorage.setItem("viewedMuseums", JSON.stringify(filtered));
+        } catch (e) {
+          console.error("addToMuseumHistory error:", e);
+        }
+      }
+
+      async function getCurrentUserId() {
+        const user = auth.currentUser;
+        if (!user) return null;
+
+        try {
+          return user.uid;
+        } catch (err) {
+          console.error("getCurrentUserId error:", err);
+          return null;
+        }
+      }
+
+      async function fetchMuseumDetail() {
+        const content = document.getElementById("content");
+
+        if (!museumId) {
+          content.innerHTML = "<p>博物館が見つかりません。</p>";
+          return;
+          initHamburger();
+        }
+
+        try {
+          const museumRef = doc(db, "museums", museumId);
+          const museumSnap = await getDoc(museumRef);
+
+          if (!museumSnap.exists()) {
+            content.innerHTML = "<p>この博物館は存在しません。</p>";
+            return;
+          }
+
+          const museum = museumSnap.data();
+
+          addToMuseumHistory(museumId);
+
+          // 戻るリンク
+          const backUrl =
+            from === "tickets" ? "./tickets.html" : "./museums.html";
+
+          // 住所表示
+          let addressText = "不明";
+          if (museum.address) {
+            const { prefecture = "", city = "", detail = "" } = museum.address;
+            addressText = `${prefecture}${city}${detail}` || "不明";
+          }
+
+          // rooms サブコレクション取得
+          const roomsSnap = await getDocs(
+            collection(db, "museums", museumId, "rooms")
+          );
+          const rooms = roomsSnap.docs.map((r) => ({ id: r.id, ...r.data() }));
+
+          let roomsHTML = "";
+          if (rooms.length > 0) {
+            roomsHTML = `
+            <div class="inner">
+              <h2 class="museum__detail">展示状況</h2>
+              <div class="slideshow">
+                ${rooms
+                  .map(
+                    (r) => `
+                    <div class="slide">
+                      ${
+                        r.photo
+                          ? `<img src="${r.photo}" alt="${
+                              r.title || "展示写真"
+                            }" class="museum-photo" style="width:40%; aspect-ratio:3/4; object-fit:cover;">`
+                          : ""
+                      }
+                      <h3 class="museum__title">${r.title || "展示名なし"}</h3>
+                      <p>${r.description || "説明なし"}</p>
+                      <p>カテゴリ: ${r.category || "未設定"}</p>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`;
+          }
+
+          // HTML組み立て
+          content.innerHTML = `
+            <div class="museum__top">
+              <a href="${backUrl}" class="museum__btn">
+                <img src="../image/btn_back.png" alt="前のページに戻る" />
+              </a>
+              <h1 class="museum__heading">${
+                museum.title || "名称未設定の博物館"
+              }</h1>
+            <div class="hamb-icon">
+              <span class="hamb-bar hamb-bar--one"></span>
+              <span class="hamb-bar hamb-bar--two"></span>
+              <span class="hamb-bar hamb-bar--three"></span>
+            </div>
+            </div>
+        <div class="hamburger">
+          <div class="hamburger__group">
+            <nav class="nav">
+              <ul class="nav__ul">
+                <li class="nav__li">
+                  <a href="./index.html">トップ</a>
+                </li>
+                <li class="nav__li">
+                  <a href="./about.html">わたしの博物館について</a>
+                </li>
+                <li class="nav__li"><a href="./museums.html">博物館一覧</a></li>
+                <li class="nav__li"><a href="./houses.html">空き家一覧</a></li>
+                <li class="nav__li">
+                  <a href="./tickets.html">チケット一覧</a>
+                </li>
+                <li class="nav__li">
+                  <a href="./rentals.html">借りている物件一覧</a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+            <div class="inner">
+              <p class="detail"><strong>住所</strong> ${addressText}</p>
+              <p class="detail"><strong>会期</strong> ${
+                museum.period || "未定"
+              }</p>
+              <p class="detail"><strong>入場料</strong> ${
+                museum.priceYen ? museum.priceYen + "円" : "未設定"
+              }</p>
+            </div>
+
+            ${roomsHTML}
+
+            <div class="btn__auto">
+              <a id="ticketBtn" href="./reservation.html?museumId=${museumId}&from=museum" class="btn">
+                チケットを購入
+              </a>
+            </div>
+
+            <h2 class="acces__heading inner">アクセス</h2>
+            ${
+              museum.mapUrl && museum.mapUrl.startsWith("http")
+                ? `<iframe src="${museum.mapUrl}" width="100%" height="300" style="border:0;" allowfullscreen></iframe>`
+                : ""
+            }
+            <p class="acces__detail inner">${
+              museum.access || "交通情報未設定"
+            }</p>
+          `;
+
+          const ticketBtn = document.getElementById("ticketBtn");
+
+          ticketBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+
+            const userId = await getCurrentUserId();
+            if (!userId) {
+              alert("チケットの購入にはログインが必要です。");
+              return;
+            }
+
+            try {
+              const q = query(
+                collection(db, "reservations"),
+                where("museumId", "==", museumId),
+                where("userId", "==", userId)
+              );
+
+              const snap = await getDocs(q);
+
+              if (!snap.empty) {
+                alert("すでにこの博物館のチケットを購入済みです。");
+                return;
+              }
+
+              // 未購入なら遷移
+              window.location.href = ticketBtn.href;
+            } catch (err) {
+              console.error(err);
+              alert("予約状況の確認中にエラーが発生しました。");
+            }
+          });
+        } catch (err) {
+          console.error("Error fetching museum details:", err);
+          content.innerHTML = "<p>データの取得中にエラーが発生しました。</p>";
+        }
+        initHamburger();
+      }
+
+      window.addEventListener("DOMContentLoaded", fetchMuseumDetail);
+    </script>
+  </head>
+
+  <body>
+    <div class="body-inner">
+      <div id="content">読み込み中...</div>
+    </div>
+  </body>
+</html>

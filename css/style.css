@@ -1,0 +1,467 @@
+@charset "UTF-8";
+
+/* =================================
+   Base
+================================= */
+.top {
+  background-color: #fbf7ed;
+  color: #593916;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.body-inner {
+  max-width: 420px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* 線 */
+.body-inner::before,
+.body-inner::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  width: 2px;
+  height: 100vh;
+  background-color: #F39454;
+  z-index: 0;
+}
+
+/* スマホ */
+.body-inner::before {
+  left: 0;
+}
+
+.body-inner::after {
+  right: 0;
+}
+
+/* PC */
+@media screen and (min-width: 421px) {
+  .body-inner::before {
+    left: 50%;
+    transform: translateX(-210px);
+  }
+
+  .body-inner::after {
+    left: 50%;
+    transform: translateX(208px);
+  }
+}
+
+/* =================================
+   Header
+================================= */
+.header {
+  width: 100%;
+  max-width: 420px;
+  position: fixed;
+  z-index: 100;
+  background-color: #fbf7ed;
+  margin-top: -150px;
+}
+
+.header__inner {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  margin-top: 3.125em;
+  margin-bottom: 1.25em;
+  align-items: center;
+}
+
+.header__item-my {
+  width: 1.875em;
+}
+
+.header__item-chat {
+  width: 3.125em;
+}
+
+.header__item-chat--dummy {
+  width: 3.125em;
+}
+
+.logo {
+  width: 95px;
+  margin: 0 auto;
+}
+
+.logo img {
+  width: 100%;
+}
+
+/* =================================
+   Top Visual
+================================= */
+.top__inner {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.top__pic {
+  background-image: url(../image/dot_top.png);
+  background-repeat: no-repeat;
+  background-position: top 230px right -20px;
+  background-size: 40%;
+  padding-bottom: 4.375em;
+}
+
+/* =================================
+   Container
+================================= */
+.container {
+  padding-bottom: 13.375em;
+  background-image: url(../image/appreciation.png);
+  background-repeat: no-repeat;
+  background-position: bottom 1.875em center;
+  background-size: 70% auto;
+}
+
+.container__inner {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =================================
+   Card Common
+================================= */
+.container__card {
+  margin-bottom: 40px;
+}
+
+.container__link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+}
+
+.container__pic {
+  width: 240px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.container__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.container__btn-text {
+  margin-top: 0.75em;
+  font-size: 1.375em;
+  color: #593916;
+}
+
+/* =================================
+   Character Common
+================================= */
+.container__character {
+  position: absolute;
+  top: 70px;
+  width: 200px;
+  height: 160px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.container__link:hover .container__character {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.container__animal {
+  position: absolute;
+  bottom: 0;
+  width: 120px;
+  z-index: 1;
+}
+
+.container__balloon {
+  position: absolute;
+  top: -10px;
+  width: 100px;
+  z-index: 2;
+}
+
+/* =================================
+   Museum Card
+================================= */
+.container__card--museum {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.container__card--museum .container__character {
+  left: -100px;
+  transform: translateX(80px);
+}
+
+.container__card--museum .container__animal {
+  left: 0;
+  transform: rotate(-24deg);
+}
+
+.container__card--museum .container__balloon {
+  right: 120px;
+}
+
+/* =================================
+   House Card
+================================= */
+.container__card--house {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.container__card--house .container__character {
+  right: -90px;
+  transform: translateX(-80px);
+}
+
+.container__card--house .container__animal {
+  width: 128px;
+  right: 0;
+  transform: rotate(28deg);
+}
+
+.container__card--house .container__balloon {
+  left: 130px;
+}
+
+/* =================================
+   About
+================================= */
+
+/* Mobile / touch devices: show character by default (no hover) */
+@media (hover: none), (max-width: 767px) {
+  .container__character {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: none;
+  }
+
+  .container__card--museum .container__character,
+  .container__card--house .container__character {
+    transform: translateX(0);
+  }
+}
+
+.about {
+  padding-top: 4.8em;
+  padding-bottom: 9.375em;
+  background-image: url(../image/dot_bottom.png);
+  background-repeat: no-repeat;
+  background-position: bottom -4.375em left 0;
+  background-size: 30%;
+}
+
+.about__heading {
+  margin-bottom: 1.25em;
+  font-size: 2.1875rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.about__heading-tex {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: #d6710f;
+}
+
+.about__tex {
+  width: 13.75em;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.7em;
+  letter-spacing: 0.05em;
+}
+
+.about__tex p {
+  padding-bottom: 1.25em;
+}
+
+/* =================================
+   Filters
+================================= */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2.5em;
+  gap: 0.625em;
+}
+
+.filters input {
+  padding: 0.625em;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 0.875rem;
+}
+
+.filters #filterBtn {
+  padding: 0.625em 1.25em;
+  background-color: #d6710f;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.filters #filterBtn:hover {
+  background-color: #a6580c;
+}
+
+/* =================================
+   layout
+================================= */
+/* 左右サイドバーは初期状態で非表示（スマホ版） */
+.side-left,
+.side-right {
+  display: none;
+}
+
+@media screen and (min-width: 1024px) {
+  .side-left,
+    .side-right {
+      display: block;
+      position: fixed;
+      /* 画面に対して固定 */
+      top: 0;
+      width: calc((100% - 420px) / 2);
+      /* 画面から中央(420px)を引いた半分を幅にする */
+      height: 100vh;
+      z-index: 50;
+    }
+
+        .side-left {
+          left: 0;
+        }
+
+        .side-right {
+          right: 0;
+        }
+}
+
+/* =================================
+   side-left
+================================= */
+.side-left__content {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.side-left__content img {
+  max-width: 380px;
+  width: 80%;
+}
+
+/* =================================
+   side-right
+================================= */
+.side-right__content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 5% 100px; /* 左右paddingを%に */
+}
+
+.side-right__circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* 右上ボタン */
+.side-right__btns {
+  display: flex;
+  gap: 42px;
+  padding-top: 140px;
+}
+
+.side-right__btn-item a {
+  text-decoration: none;
+  color: #593916;
+  text-align: center;
+  display: block;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.side-right__circle {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 240px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 10px;
+}
+
+.side-right__circle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.side-right__btn-item span{
+  font-size: 1.3rem;
+  font-weight: normal;
+}
+
+/* 右下メニュー */
+.side-right__menu {
+  text-align: right;
+  margin-left: auto;
+}
+
+.menu-title {
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: #D6710F;
+  margin-bottom: 15px;
+  letter-spacing: 0.1em;
+}
+
+.menu-list {
+  line-height: 2;
+}
+
+.menu-list li {
+  margin-bottom: 5px;
+}
+
+.menu-list a {
+  text-decoration: none;
+  color: #593916;
+  font-size: 1.1rem;
+  white-space: nowrap;
+  padding-left: 30px;
+}

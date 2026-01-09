@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/the-new-css-reset/css/reset.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/hamburger.css" />
+    <script src="../js/hamburger.js" defer></script>
+  </head>
+
+  <body class="top">
+    <div class="layout">
+      <aside class="side-left">
+        <div class="side-left__content">
+          <img src="../image/fox.png" alt="" />
+        </div>
+      </aside>
+
+      <div class="center">
+        <div class="body-inner">
+          <header class="top__header header">
+            <div class="header__inner">
+              <div class="header__list">
+                <a href="./mypage.html" class="header__item header__item-my">
+                  <img src="../image/my_page.png" alt="マイページへ飛ぶ" />
+                </a>
+                <h1 class="logo">
+                  <a href="./index.html">
+                    <img
+                      src="../image/logo.svg"
+                      alt="わたしの博物館 トップページへ"
+                    />
+                  </a>
+                </h1>
+                <div class="hamb-icon">
+                  <span class="hamb-bar hamb-bar--one"></span>
+                  <span class="hamb-bar hamb-bar--two"></span>
+                  <span class="hamb-bar hamb-bar--three"></span>
+                </div>
+              </div>
+            </div>
+            <div class="hamburger">
+              <div class="hamburger__group">
+                <nav class="nav">
+                  <ul class="nav__ul">
+                    <li class="nav__li">
+                      <a href="./about.html">わたしの博物館について</a>
+                    </li>
+                    <li class="nav__li">
+                      <a href="./museums.html">博物館一覧</a>
+                    </li>
+                    <li class="nav__li">
+                      <a href="./houses.html">空き家一覧</a>
+                    </li>
+                    <li class="nav__li">
+                      <a href="./tickets.html">チケット一覧</a>
+                    </li>
+                    <li class="nav__li">
+                      <a href="./rentals.html">借りている物件一覧</a>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+          </header>
+
+          <main class="top__main main">
+            <div class="top__pic">
+              <div class="top__inner">
+                <img src="../image/top_container.png" alt="メインビジュアル" />
+              </div>
+            </div>
+            <section class="main__conteiner container">
+              <div class="container__inner">
+                <div class="container__card container__card--museum">
+                  <a href="./museums.html" class="container__link">
+                    <div class="container__pic">
+                      <img src="../image/museum.png" alt="博物館一覧" />
+                    </div>
+                    <h3 class="container__btn-text">博物館一覧</h3>
+                    <div class="container__character">
+                      <img
+                        src="../image/dog.png"
+                        alt=""
+                        class="container__animal"
+                      />
+                      <img
+                        src="../image/balloon_dog.png"
+                        alt="チェック！"
+                        class="container__balloon"
+                      />
+                    </div>
+                  </a>
+                </div>
+                <div class="container__card container__card--house">
+                  <a href="./houses.html" class="container__link">
+                    <div class="container__pic">
+                      <img src="../image/vacantHouse.png" alt="空き家一覧" />
+                    </div>
+                    <h3 class="container__btn-text">空き家一覧</h3>
+                    <div class="container__character">
+                      <img
+                        src="../image/cat.png"
+                        alt=""
+                        class="container__animal"
+                      />
+                      <img
+                        src="../image/balloon_cat.png"
+                        alt="check!"
+                        class="container__balloon"
+                      />
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+
+      <aside class="side-right">
+        <div class="side-right__content">
+          <div class="side-right__btns">
+            <div class="side-right__btn-item">
+              <a href="./museums.html">
+                <div class="side-right__circle">
+                  <img src="../image/museum.png" alt="" />
+                </div>
+                <span>博物館一覧</span>
+              </a>
+            </div>
+            <div class="side-right__btn-item">
+              <a href="./houses.html">
+                <div class="side-right__circle">
+                  <img src="../image/vacantHouse.png" alt="" />
+                </div>
+                <span>空き家一覧</span>
+              </a>
+            </div>
+          </div>
+          <div class="side-right__menu">
+            <p class="menu-title">MENU</p>
+            <ul class="menu-list">
+              <li><a href="./about.html">わたしの博物館について -</a></li>
+              <li>
+                <a href="./museums.html">博物館一覧 -</a>
+                <a href="./houses.html">空き家一覧 -</a>
+              </li>
+              <li>
+                <a href="./tickets.html">チケット一覧 -</a>
+                <a href="./rentals.html">借りている物件一覧 -</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

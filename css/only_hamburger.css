@@ -1,0 +1,70 @@
+.hamburger {
+  height: 100vh;
+  width: 100%;
+  max-width: 420px;
+  position: fixed;
+  background-color: #fbf7ed;
+  opacity: 0;
+  transition: all 0.5s ease;
+  transform: translateX(-300%);
+  z-index: 50;
+}
+
+.hamburger--active {
+  display: block;
+  transform: translateX(0%);
+  opacity: 1;
+  transition: all 0.5s ease;
+}
+
+.hamb-icon {
+  margin-bottom: -15px;
+}
+
+.hamb-bar {
+  display: block;
+  width: 30px;
+  height: 2px;
+  border: 1px;
+  background-color: black;
+  margin-bottom: 10px;
+  transform: rotate(0);
+  transition: all 0.3s ease;
+}
+
+.hamb-bar1--active {
+  transform: rotate(45deg);
+  translate: 0 12.5px;
+  transition: all 0.5s ease;
+}
+
+.hamb-bar2--active {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.hamb-bar3--active {
+  transform: rotate(-45deg);
+  translate: 0 -12.5px;
+  transition: all 0.5s ease;
+}
+
+.body-inner {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.nav__li {
+  font-size: 20px;
+  border-bottom: dotted 2px #ffd98d;
+  text-align: center;
+}
+
+.nav__li a {
+  display: block;
+  padding-right: auto;
+  padding-left: auto;
+  padding-top: 25px;
+  padding-bottom: 15px;
+  width: max-content;
+  margin: 0 auto;
+}

@@ -1,0 +1,153 @@
+@charset "UTF-8";
+
+body {
+  background-color: #fbf7ed;
+  color: #593916;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+.confirmation__inner {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.confirmation__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffedca;
+  margin-bottom: 1.4em;
+  padding: 1.875em;
+}
+
+.confirmation__btn {
+  width: 1.875em;
+  position: relative;
+}
+
+.confirmation__heading {
+  font-size: 1.5rem;
+  font-weight: 500;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  text-align: center;
+}
+
+.application-item {
+  padding-bottom: 20px;
+  color: #e3b861;
+  font-weight: 500;
+}
+
+.application-item strong {
+  display: block;
+  padding: 0.3571428571em 0.7142857143em;
+  border-radius: 0.3571428571em;
+  background-color: #e3b861;
+  color: #fff;
+  font-weight: 500;
+}
+
+#finalConfirmBtn {
+  width: 50%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.6em 0.6em;
+  box-shadow: 3px 3px 0px 0px #e3b861;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #e3b861;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+#finalConfirmBtn:hover {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+  background-color: #e3b861;
+  color: #fff;
+}
+
+/* ---reservationConfirm--- */
+
+.ticket-card {
+  display: block;
+  margin: 0 auto 6px;
+  max-width: 900px;
+  box-sizing: border-box;
+}
+
+.ticket-card img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 10px;
+}
+
+#confirmationDetails {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 900px;
+  box-sizing: border-box;
+}
+
+.applicationConfirm-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.4em;
+  text-align: center;
+  color: #f39454;
+}
+
+.detail {
+  padding-bottom: 20px;
+}
+
+.detail strong {
+  margin-right: 5px;
+  padding: 0.3571428571em 0.7142857143em;
+  color: #fffffe;
+  background-color: #e3b861;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.3571428571em;
+}
+
+#backBtn {
+  width: 58%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.6em 0.6em;
+  box-shadow: 3px 3px 0px 0px #e3b861;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: #e3b861;
+  background-color: #fff;
+  transition: all 0.3s ease;
+}
+
+#backBtn:hover {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+  background-color: #e3b861;
+  color: #fff;
+}

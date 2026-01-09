@@ -1,0 +1,147 @@
+body {
+  background-color: #fbf7ed;
+  color: #593916;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.heading {
+  background-color: #ffedca;
+  padding: 1.2em;
+}
+.heading__inner {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.heading__btn {
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.heading__btn img {
+  width: 2.5em;
+}
+.heading__text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  text-align: center;
+}
+
+.profile {
+  text-align: center;
+  margin: 0 0 30px;
+}
+.profile img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+#user-name {
+  margin-top: -0.5rem;
+  font-size: 17px;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.loginBtn,
+.logoutBtn {
+  margin-top: 16px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fbf7ed;
+  background-color: #e3b861;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.menu {
+  margin-top: -30px;
+}
+
+.menu__inner {
+  width: 90%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.menu__setting {
+  /* width: 100%;
+  margin-bottom: 10px;
+  padding: 12px;
+  font-size: 16px;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px solid #ffd98d;
+  background: #fffffe;
+  cursor: pointer; */
+  display: flex;
+  flex-direction: column;
+  margin-left: auto;
+  transform: translateY(-175px);
+}
+
+.setting-button {
+  line-height: 0.5;
+  font-weight: bold;
+  font-size: 20px;
+}
+.menu-list {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.menu-list__btn {
+  width: 48%;
+  margin-bottom: 10px;
+  padding: 25px 12px;
+  font-size: 16px;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px solid #ffd98d;
+  background: #fffffe;
+  cursor: pointer;
+}
+
+.menu-list__bottom {
+  font-size: 14px;
+  letter-spacing: -0.03em;
+}
+
+.menu-list__top {
+  display: block;
+  margin: 0 auto;
+  width: 70%;
+  padding: 10px;
+}
+
+.menu-list__top--big {
+  width: 100%;
+}
+
+.menu-list__top--middle {
+  width: 85%;
+}
+
+.loginBtn {
+  margin: 0 auto;
+}
+
+.body-inner {
+  max-width: 420px;
+  margin: 0 auto;
+}
